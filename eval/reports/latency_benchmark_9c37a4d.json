@@ -1,0 +1,139 @@
+{
+  "summary": {
+    "git_commit": "9c37a4d",
+    "base_url": "http://127.0.0.1:8000",
+    "num_requests": 12,
+    "concurrency": 3,
+    "success_count": 0,
+    "success_rate": 0.0,
+    "ttfe_p50_ms": 0.0,
+    "ttfe_p95_ms": 0.0,
+    "ttft_p50_ms": 0.0,
+    "ttft_p95_ms": 0.0,
+    "e2e_p50_ms": 0.0,
+    "e2e_p95_ms": 0.0,
+    "peak_ram_mb": 755.2
+  },
+  "runs": [
+    {
+      "query": "Which model reports the highest PopQA score in our database?",
+      "status_code": 200,
+      "ok": false,
+      "ttfe_ms": 48.9,
+      "ttft_ms": 34215.6,
+      "e2e_ms": 34215.6,
+      "ram_mb": 730.3,
+      "error": "peer closed connection without sending complete message body (incomplete chunked read)"
+    },
+    {
+      "query": "How many papers are in each topic cluster in papers.db?",
+      "status_code": 200,
+      "ok": false,
+      "ttfe_ms": 51.8,
+      "ttft_ms": 39553.3,
+      "e2e_ms": 39553.3,
+      "ram_mb": 730.3,
+      "error": "peer closed connection without sending complete message body (incomplete chunked read)"
+    },
+    {
+      "query": "What three confidence actions does CRAG's retrieval evaluato",
+      "status_code": 200,
+      "ok": false,
+      "ttfe_ms": 52.4,
+      "ttft_ms": 46303.4,
+      "e2e_ms": 46303.4,
+      "ram_mb": 730.3,
+      "error": "peer closed connection without sending complete message body (incomplete chunked read)"
+    },
+    {
+      "query": "How does Direct Preference Optimization eliminate the explic",
+      "status_code": 200,
+      "ok": false,
+      "ttfe_ms": 13080.9,
+      "ttft_ms": 55643.3,
+      "e2e_ms": 55643.3,
+      "ram_mb": 745.9,
+      "error": "peer closed connection without sending complete message body (incomplete chunked read)"
+    },
+    {
+      "query": "What was the exact closing stock price of NVIDIA on November",
+      "status_code": 200,
+      "ok": false,
+      "ttfe_ms": 11.5,
+      "ttft_ms": 30402.9,
+      "e2e_ms": 30402.9,
+      "ram_mb": 741.6,
+      "error": "peer closed connection without sending complete message body (incomplete chunked read)"
+    },
+    {
+      "query": "What three memory-saving innovations does QLoRA introduce?",
+      "status_code": 200,
+      "ok": false,
+      "ttfe_ms": 11.4,
+      "ttft_ms": 10140.4,
+      "e2e_ms": 10140.4,
+      "ram_mb": 737.9,
+      "error": "peer closed connection without sending complete message body (incomplete chunked read)"
+    },
+    {
+      "query": "Which model reports the highest PopQA score in our database?",
+      "status_code": 200,
+      "ok": false,
+      "ttfe_ms": 7.3,
+      "ttft_ms": 32950.8,
+      "e2e_ms": 32950.8,
+      "ram_mb": 746.1,
+      "error": "peer closed connection without sending complete message body (incomplete chunked read)"
+    },
+    {
+      "query": "How many papers are in each topic cluster in papers.db?",
+      "status_code": 200,
+      "ok": false,
+      "ttfe_ms": 7.3,
+      "ttft_ms": 30225.6,
+      "e2e_ms": 30225.6,
+      "ram_mb": 751.2,
+      "error": "peer closed connection without sending complete message body (incomplete chunked read)"
+    },
+    {
+      "query": "What three confidence actions does CRAG's retrieval evaluato",
+      "status_code": 200,
+      "ok": false,
+      "ttfe_ms": 7965.0,
+      "ttft_ms": 37213.6,
+      "e2e_ms": 37213.6,
+      "ram_mb": 755.2,
+      "error": "peer closed connection without sending complete message body (incomplete chunked read)"
+    },
+    {
+      "query": "How does Direct Preference Optimization eliminate the explic",
+      "status_code": 200,
+      "ok": false,
+      "ttfe_ms": 24.7,
+      "ttft_ms": 36876.0,
+      "e2e_ms": 36876.0,
+      "ram_mb": 755.2,
+      "error": "peer closed connection without sending complete message body (incomplete chunked read)"
+    },
+    {
+      "query": "What was the exact closing stock price of NVIDIA on November",
+      "status_code": 200,
+      "ok": false,
+      "ttfe_ms": 12.8,
+      "ttft_ms": 30264.6,
+      "e2e_ms": 30264.6,
+      "ram_mb": 754.7,
+      "error": "peer closed connection without sending complete message body (incomplete chunked read)"
+    },
+    {
+      "query": "What three memory-saving innovations does QLoRA introduce?",
+      "status_code": 200,
+      "ok": false,
+      "ttfe_ms": 6336.7,
+      "ttft_ms": 37159.0,
+      "e2e_ms": 37159.0,
+      "ram_mb": 754.9,
+      "error": "peer closed connection without sending complete message body (incomplete chunked read)"
+    }
+  ]
+}

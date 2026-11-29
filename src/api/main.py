@@ -147,48 +147,64 @@ async def _stream_graph_execution(
 
     yield _sse("status", {"node": "start", "message": "Processing request..."})
 
-    async for update in graph.astream(graph_input, config=config, stream_mode="updates"):
-        if "__interrupt__" in update:
-            paused_for_hitl = True
-            interrupts = update["__interrupt__"]
-            first = interrupts[0] if interrupts else None
-            payload_obj = getattr(first, "value", first) if first is not None else {}
-            if not isinstance(payload_obj, dict):
-                payload_obj = {"action": "create_reading_note", "payload": {}}
-            yield _sse(
-                "hitl_required",
-                {
-                    "thread_id": thread_id,
-                    "action": payload_obj.get("action", "create_reading_note"),
-                    "payload": payload_obj.get("payload", {}),
-                },
-            )
-            continue
-
-        for node_name, node_state in update.items():
-            if not isinstance(node_state, dict):
+    try:
+        async for update in graph.astream(graph_input, config=config, stream_mode="updates"):
+            if "__interrupt__" in update:
+                paused_for_hitl = True
+                interrupts = update["__interrupt__"]
+                first = interrupts[0] if interrupts else None
+                payload_obj = getattr(first, "value", first) if first is not None else {}
+                if not isinstance(payload_obj, dict):
+                    payload_obj = {"action": "create_reading_note", "payload": {}}
+                yield _sse(
+                    "hitl_required",
+                    {
+                        "thread_id": thread_id,
+                        "action": payload_obj.get("action", "create_reading_note"),
+                        "payload": payload_obj.get("payload", {}),
+                    },
+                )
                 continue
 
-            label = NODE_STATUS_LABELS.get(node_name, f"Running {node_name}...")
-            if node_name == "router" and isinstance(node_state.get("route_decision"), dict):
-                rd = node_state["route_decision"]
-                hmode = f" / {rd['hybrid_mode']}" if rd.get("hybrid_mode") else ""
-                label = f"Routed query -> {rd.get('route')}{hmode}"
-            yield _sse("status", {"node": node_name, "message": label})
+            for node_name, node_state in update.items():
+                if not isinstance(node_state, dict):
+                    continue
 
-            # Emit any newly appended MCP tool calls
-            tool_logs = node_state.get("tool_calls_log") or []
-            if len(tool_logs) > emitted_tools:
-                for entry in tool_logs[emitted_tools:]:
-                    yield _sse("tool_call", entry)
-                emitted_tools = len(tool_logs)
+                label = NODE_STATUS_LABELS.get(node_name, f"Running {node_name}...")
+                if node_name == "router" and isinstance(node_state.get("route_decision"), dict):
+                    rd = node_state["route_decision"]
+                    hmode = f" / {rd['hybrid_mode']}" if rd.get("hybrid_mode") else ""
+                    label = f"Routed query -> {rd.get('route')}{hmode}"
+                yield _sse("status", {"node": node_name, "message": label})
 
-            if node_state.get("citations"):
-                final_citations = node_state["citations"]
-            if node_state.get("draft_answer"):
-                final_answer = str(node_state["draft_answer"])
-            if "is_grounded" in node_state:
-                is_grounded = bool(node_state["is_grounded"])
+                # Emit any newly appended MCP tool calls
+                tool_logs = node_state.get("tool_calls_log") or []
+                if len(tool_logs) > emitted_tools:
+                    for entry in tool_logs[emitted_tools:]:
+                        yield _sse("tool_call", entry)
+                    emitted_tools = len(tool_logs)
+
+                if node_state.get("citations"):
+                    final_citations = node_state["citations"]
+                if node_state.get("draft_answer"):
+                    final_answer = str(node_state["draft_answer"])
+                if "is_grounded" in node_state:
+                    is_grounded = bool(node_state["is_grounded"])
+    except Exception as exc:  # noqa: BLE001
+        logger.error(f"SSE graph execution failed for thread={thread_id}: {exc}")
+        elapsed_ms = round((time.perf_counter() - t_start) * 1000.0, 1)
+        yield _sse("error", {"message": str(exc)})
+        yield _sse(
+            "done",
+            {
+                "latency_ms": elapsed_ms,
+                "ttft_ms": ttft_ms,
+                "is_grounded": False,
+                "paused_for_hitl": False,
+                "error": str(exc),
+            },
+        )
+        return
 
     if paused_for_hitl:
         elapsed_ms = round((time.perf_counter() - t_start) * 1000.0, 1)
